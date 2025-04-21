@@ -5,8 +5,6 @@ import model.Database;
 import model.Report;
 import model.account.*;
 import model.content.*;
-import view.MainPanel;
-import view.UserPanel;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -34,8 +32,8 @@ public class UserController {
                 if(user.isBanned())
                     return "You have been banned";
                 this.user = user;
-                MainPanel.setAccount(this.user);
-                UserPanel.setUser(this.user);
+//                MainPanel.setAccount(this.user);
+//                UserPanel.setUser(this.user);
                 ChannelController.getChannelController();
                 return "Welcome back " + user.getFullName();
             }
@@ -52,8 +50,8 @@ public class UserController {
         if (!phoneNumber.matches("^(\\+98|0)?9\\d{9}$"))
             return "Invalid phone number";
         user = new NormalUser(username, password, name + lastName, email, phoneNumber, profilePicture);
-        MainPanel.setAccount(user);
-        UserPanel.setUser(user);
+//        MainPanel.setAccount(user);
+//        UserPanel.setUser(user);
         return "Welcome " + user.getFullName();
     }
 

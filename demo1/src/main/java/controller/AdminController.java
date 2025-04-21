@@ -5,7 +5,6 @@ import model.Report;
 import model.account.Admin;
 import model.account.User;
 import model.content.Content;
-import view.MainPanel;
 
 public class AdminController {
     static private AdminController adminController;
@@ -19,7 +18,7 @@ public class AdminController {
     public String login(String username , String password){
         if(username.equals(Admin.getAdmin().getUsername()) && password.equals(Admin.getAdmin().getPassword())){
             admin = Admin.getAdmin();
-            MainPanel.setAccount(admin);
+            //MainPanel.setAccount(admin);
             return "Hello admin";
         }
         else
