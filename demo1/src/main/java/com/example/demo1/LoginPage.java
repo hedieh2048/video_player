@@ -1,6 +1,7 @@
 package com.example.demo1;
 
 
+import controller.UserController;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -21,7 +22,7 @@ public class LoginPage {
     private TextField usernameField;
 
     @FXML
-    private VBox vbboxte;
+    private VBox vbox;
 
     @FXML
     void goNext(KeyEvent event) {
@@ -31,7 +32,7 @@ public class LoginPage {
 
     @FXML
     void submit(ActionEvent event) {
-
+        UserController.getUserController().login(usernameField.getText() , passwordField.getText());
     }
 
 }
