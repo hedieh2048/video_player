@@ -13,22 +13,22 @@
             <Insets />
          </opaqueInsets>
          <children>
-            <TextField fx:id="usernameField" onKeyPressed="#goNext" prefHeight="55.0" prefWidth="425.0" promptText="Username">
+            <TextField fx:id="usernameField" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onKeyPressed="#goNext" prefHeight="30.0" prefWidth="425.0" promptText="Username">
                <VBox.margin>
                   <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                </VBox.margin>
             </TextField>
-            <TextField fx:id="passwordField" onKeyPressed="#submit" prefHeight="44.0" prefWidth="425.0" promptText="Password">
+            <TextField fx:id="passwordField" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onKeyPressed="#submit" prefHeight="30.0" prefWidth="425.0" promptText="Password">
                <padding>
-                  <Insets bottom="30.0" left="30.0" right="30.0" top="20.0" />
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                </padding>
                <VBox.margin>
-                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="20.0" />
                </VBox.margin>
             </TextField>
             <Button fx:id="submitButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#submit" text="Submit">
                <VBox.margin>
-                  <Insets top="20.0" />
+                  <Insets top="50.0" />
                </VBox.margin>
             </Button>
          </children>
