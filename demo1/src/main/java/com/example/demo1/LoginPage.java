@@ -33,6 +33,11 @@ public class LoginPage {
         if(event.getCode()== KeyCode.ENTER)
             passwordField.requestFocus();
     }
+    @FXML
+    void goSubmit(KeyEvent event) {
+        if (event.getCode()==KeyCode.ENTER)
+            submitButton.fire();
+    }
 
     @FXML
     void submit(ActionEvent event) {

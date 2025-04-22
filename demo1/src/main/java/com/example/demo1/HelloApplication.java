@@ -4,6 +4,7 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import model.account.Admin;
 
 import java.io.IOException;
 
@@ -16,6 +17,7 @@ public class HelloApplication extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
+        Admin.getAdmin("Admin" , "123" , "Admin Admin" , "admin@gmail.com" , "09123456789" , "src/main/resources/com/example/demo1/profile-pics/profile3.jpg");
         HelloApplication.stage=stage;
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("LoginPage.fxml"));
         try {
