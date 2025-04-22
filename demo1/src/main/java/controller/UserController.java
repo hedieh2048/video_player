@@ -44,12 +44,12 @@ public class UserController {
         return "Incorrect username or password";
     }
 
-    public String signup(String username, String password, String name, String lastName, String email, String phoneNumber, String profilePicture) {
+    public String signup(String username, String password, String name, String email, String phoneNumber, String profilePicture) {
         if (!email.matches("^[\\w.-]+@[a-zA-Z\\d.-]+\\.[a-zA-Z]{2,}$"))
             return "Invalid email";
         if (!phoneNumber.matches("^(\\+98|0)?9\\d{9}$"))
             return "Invalid phone number";
-        user = new NormalUser(username, password, name + lastName, email, phoneNumber, profilePicture);
+        user = new NormalUser(username, password, name , email, phoneNumber, profilePicture);
 //        MainPanel.setAccount(user);
 //        UserPanel.setUser(user);
         return "Welcome " + user.getFullName();

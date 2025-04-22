@@ -12,7 +12,6 @@ import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.VBox;
-import model.account.User;
 
 import java.io.IOException;
 
@@ -41,7 +40,7 @@ public class LoginPage {
         if(message.equals("Incorrect username or password")){
             FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("signUpPage.fxml"));
             try {
-                Scene scene = new Scene(fxmlLoader.load() , 600 , 400 );
+                Scene scene = new Scene(fxmlLoader.load() , 600 , 450 );
                 HelloApplication.getStage().setScene(scene);
                 HelloApplication.getStage().setTitle("Sign Up");
 

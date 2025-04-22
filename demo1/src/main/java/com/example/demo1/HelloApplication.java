@@ -21,6 +21,7 @@ public class HelloApplication extends Application {
         try {
             Scene scene = new Scene(fxmlLoader.load() , 600 , 400 );
             stage.setScene(scene);
+            stage.setResizable(false);
             stage.setTitle("Login");
 
         } catch (IOException ex) {

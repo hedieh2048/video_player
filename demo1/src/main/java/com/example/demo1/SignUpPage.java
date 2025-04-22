@@ -1,10 +1,18 @@
 package com.example.demo1;
 
+import controller.UserController;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 
-public class SignUpPage {
+import java.net.URL;
+import java.util.ResourceBundle;
+
+public class SignUpPage implements Initializable {
 
     @FXML
     private TextField emailField;
@@ -16,25 +24,50 @@ public class SignUpPage {
     private TextField passwordField;
 
     @FXML
-    private TextField usernameFeild;
+    private TextField usernameField;
+
+    @FXML
+    private TextField phoneNumberField;
+
+    @FXML
+    private ChoiceBox<String> profileChoiceBox;
 
     @FXML
     void goEmail(KeyEvent event) {
-
+        if(event.getCode() == KeyCode.ENTER)
+            emailField.requestFocus();
     }
 
     @FXML
     void goName(KeyEvent event) {
+        if(event.getCode()== KeyCode.ENTER)
+            nameField.requestFocus();
 
     }
 
     @FXML
     void goPassword(KeyEvent event) {
-
+        if(event.getCode()== KeyCode.ENTER)
+            passwordField.requestFocus();
     }
 
     @FXML
     void goPhoneNumber(KeyEvent event) {
+        if(event.getCode()== KeyCode.ENTER)
+            phoneNumberField.requestFocus();
+    }
+
+    @FXML
+    void submit(ActionEvent event) {
+        UserController.getUserController().signup(usernameField.getText() , passwordField.getText() , nameField.getText() , emailField.getText() , phoneNumberField.getText() , profileChoiceBox.getValue());
+
+    }
+    @Override
+    public void initialize(URL url , ResourceBundle resourceBundle){
+        String path1 = "src/main/resources/com/example/demo1/profile-pics/profile1.jpg";
+        String path2 = "src/main/resources/com/example/demo1/profile-pics/profile2.jpg";
+        profileChoiceBox.getItems().addAll(path1 , path2);
+
 
     }
 

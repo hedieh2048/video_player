@@ -11,9 +11,9 @@
 
 <AnchorPane prefHeight="450.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.demo1.SignUpPage">
    <children>
-      <VBox alignment="CENTER" layoutX="76.0" layoutY="36.0" prefHeight="328.0" prefWidth="447.0">
+      <VBox alignment="CENTER" layoutX="72.0" layoutY="15.0" prefHeight="328.0" prefWidth="456.0">
          <children>
-            <TextField fx:id="usernameFeild" maxHeight="-Infinity" minHeight="-Infinity" onKeyPressed="#goPassword" prefHeight="30.0" promptText="Username">
+            <TextField fx:id="usernameField" maxHeight="-Infinity" minHeight="-Infinity" onKeyPressed="#goPassword" prefHeight="30.0" promptText="Username">
                <VBox.margin>
                   <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
                </VBox.margin>
@@ -33,7 +33,7 @@
                   <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
                </VBox.margin>
             </TextField>
-            <TextField maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="30.0" prefWidth="425.0" promptText="Phone Number">
+            <TextField fx:id="phoneNumberField" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="30.0" prefWidth="425.0" promptText="Phone Number">
                <VBox.margin>
                   <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
                </VBox.margin>
@@ -41,7 +41,7 @@
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                <children>
                   <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Choose a photo for your profile :" wrappingWidth="185.38476943969727" />
-                  <ChoiceBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="30.0" prefWidth="233.0">
+                  <ChoiceBox fx:id="profileChoiceBox" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="30.0" prefWidth="233.0">
                      <padding>
                         <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
                      </padding>
@@ -51,7 +51,7 @@
                   <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
                </VBox.margin>
             </HBox>
-            <Button mnemonicParsing="false" text="Submit">
+            <Button mnemonicParsing="false" onAction="#submit" text="Submit">
                <VBox.margin>
                   <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
                </VBox.margin>
