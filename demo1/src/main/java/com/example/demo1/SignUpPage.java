@@ -5,6 +5,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
@@ -33,6 +34,9 @@ public class SignUpPage implements Initializable {
     private ChoiceBox<String> profileChoiceBox;
 
     @FXML
+    private Label messageLable;
+
+    @FXML
     void goEmail(KeyEvent event) {
         if(event.getCode() == KeyCode.ENTER)
             emailField.requestFocus();
@@ -59,8 +63,7 @@ public class SignUpPage implements Initializable {
 
     @FXML
     void submit(ActionEvent event) {
-        UserController.getUserController().signup(usernameField.getText() , passwordField.getText() , nameField.getText() , emailField.getText() , phoneNumberField.getText() , profileChoiceBox.getValue());
-
+        messageLable.setText(UserController.getUserController().signup(usernameField.getText() , passwordField.getText() , nameField.getText() , emailField.getText() , phoneNumberField.getText() , profileChoiceBox.getValue()));
     }
     @Override
     public void initialize(URL url , ResourceBundle resourceBundle){
