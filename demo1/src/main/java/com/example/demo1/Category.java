@@ -9,7 +9,26 @@ import javafx.scene.input.MouseEvent;
 public class Category {
 
     @FXML
-    private Label newsCell;
+    private Label gameLabel;
+
+    @FXML
+    private Label historyLabel;
+
+    @FXML
+    private Label liveLabel;
+
+    @FXML
+    private Label musicLabel;
+
+    @FXML
+    private Label newsLabel;
+
+    @FXML
+    private Label podcastLabel;
+
+    @FXML
+    private Label societyLabel;
+
 
     @FXML
     private Button submitButton;

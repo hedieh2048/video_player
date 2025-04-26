@@ -35,37 +35,37 @@
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <Label fx:id="newsCell" alignment="CENTER" contentDisplay="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseClicked="#selectNews" prefHeight="96.0" prefWidth="200.0" text="News" textFill="#222121" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                  <Label fx:id="newsLabel" alignment="CENTER" contentDisplay="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseClicked="#selectNews" prefHeight="96.0" prefWidth="200.0" text="News" textFill="#222121" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                      <font>
                         <Font size="24.0" />
                      </font>
                   </Label>
-                  <Label alignment="CENTER" contentDisplay="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseClicked="#selectGame" prefHeight="96.0" prefWidth="200.0" text="Game" textFill="#222121" GridPane.columnIndex="1">
+                  <Label fx:id="gameLabel" alignment="CENTER" contentDisplay="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseClicked="#selectGame" prefHeight="96.0" prefWidth="200.0" text="Game" textFill="#222121" GridPane.columnIndex="1">
                      <font>
                         <Font size="24.0" />
                      </font>
                   </Label>
-                  <Label alignment="CENTER" contentDisplay="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseClicked="#selectPodcast" prefHeight="96.0" prefWidth="200.0" text="Podcast" textFill="#222121" GridPane.columnIndex="2">
+                  <Label fx:id="podcastLabel" alignment="CENTER" contentDisplay="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseClicked="#selectPodcast" prefHeight="96.0" prefWidth="200.0" text="Podcast" textFill="#222121" GridPane.columnIndex="2">
                      <font>
                         <Font size="24.0" />
                      </font>
                   </Label>
-                  <Label alignment="CENTER" contentDisplay="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseClicked="#selectHistory" prefHeight="96.0" prefWidth="200.0" text="History" textFill="#222121" GridPane.rowIndex="2">
+                  <Label fx:id="historyLabel" alignment="CENTER" contentDisplay="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseClicked="#selectHistory" prefHeight="96.0" prefWidth="200.0" text="History" textFill="#222121" GridPane.rowIndex="2">
                      <font>
                         <Font size="24.0" />
                      </font>
                   </Label>
-                  <Label alignment="CENTER" contentDisplay="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseClicked="#selectSociety" prefHeight="96.0" prefWidth="200.0" text="Society" textFill="#222121" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                  <Label fx:id="societyLabel" alignment="CENTER" contentDisplay="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseClicked="#selectSociety" prefHeight="96.0" prefWidth="200.0" text="Society" textFill="#222121" GridPane.columnIndex="2" GridPane.rowIndex="1">
                      <font>
                         <Font size="24.0" />
                      </font>
                   </Label>
-                  <Label alignment="CENTER" contentDisplay="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseClicked="#selectLive" prefHeight="96.0" prefWidth="200.0" text="Live" textFill="#222121" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                  <Label fx:id="liveLabel" alignment="CENTER" contentDisplay="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseClicked="#selectLive" prefHeight="96.0" prefWidth="200.0" text="Live" textFill="#222121" GridPane.columnIndex="1" GridPane.rowIndex="1">
                      <font>
                         <Font size="24.0" />
                      </font>
                   </Label>
-                  <Label alignment="CENTER" contentDisplay="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseClicked="#selectMusic" prefHeight="96.0" prefWidth="200.0" text="Music" textFill="#222121" GridPane.rowIndex="1">
+                  <Label fx:id="musicLabel" alignment="CENTER" contentDisplay="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseClicked="#selectMusic" prefHeight="96.0" prefWidth="200.0" text="Music" textFill="#222121" GridPane.rowIndex="1">
                      <font>
                         <Font size="24.0" />
                      </font>
