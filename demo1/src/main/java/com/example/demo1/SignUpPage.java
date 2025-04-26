@@ -3,13 +3,16 @@ package com.example.demo1;
 import controller.UserController;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Scene;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -64,6 +67,15 @@ public class SignUpPage implements Initializable {
     @FXML
     void submit(ActionEvent event) {
         messageLable.setText(UserController.getUserController().signup(usernameField.getText() , passwordField.getText() , nameField.getText() , emailField.getText() , phoneNumberField.getText() , profileChoiceBox.getValue()));
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("category.fxml"));
+        try {
+            Scene scene = new Scene(fxmlLoader.load() , 600 , 400 );
+            HelloApplication.getStage().setScene(scene);
+            HelloApplication.getStage().setTitle("Category");
+
+        } catch (IOException ex) {
+            throw new RuntimeException(ex);
+        }
     }
     @Override
     public void initialize(URL url , ResourceBundle resourceBundle){
