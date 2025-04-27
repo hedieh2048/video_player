@@ -79,8 +79,8 @@ public class SignUpPage implements Initializable {
     }
     @Override
     public void initialize(URL url , ResourceBundle resourceBundle){
-        String path1 = "src/main/resources/com/example/demo1/profile-pics/profile1.jpg";
-        String path2 = "src/main/resources/com/example/demo1/profile-pics/profile2.jpg";
+        String path1 = "/com/example/demo1/profile-pics/profile1.jpg";
+        String path2 = "/com/example/demo1/profile-pics/profile2.jpg";
         profileChoiceBox.getItems().addAll(path1 , path2);
 
 
