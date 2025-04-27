@@ -21,7 +21,7 @@ public abstract class Content {
     final private String cover;
     private ArrayList<Comment> comments = new ArrayList<Comment>();
     private static int count = 0;
-    private User publisher;;
+    private User publisher;
     Content(String name , boolean isExclusive , String description , int duration , Category category , String link , String cover , User publisher){
         code= ++count;
         this.name=name;
