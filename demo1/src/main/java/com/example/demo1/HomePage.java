@@ -1,17 +1,29 @@
 package com.example.demo1;
 
+import controller.UserController;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import model.Database;
 import model.account.User;
+import model.content.Category;
+import model.content.Content;
 
-public class HomePage {
+import java.io.IOException;
+import java.net.URL;
+import java.util.ResourceBundle;
+
+public class HomePage implements Initializable {
     static private User user;
 
     public static void setUser(User user) {
@@ -191,6 +203,15 @@ public class HomePage {
 
     @FXML
     void goHome(MouseEvent event) {
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("homePage.fxml"));
+        try {
+            Scene scene = new Scene(fxmlLoader.load() , 600 , 400 );
+            HelloApplication.getStage().setScene(scene);
+            HelloApplication.getStage().setTitle("Home");
+
+        } catch (IOException ex) {
+            throw new RuntimeException(ex);
+        }
 
     }
 
@@ -201,11 +222,21 @@ public class HomePage {
 
     @FXML
     void login(ActionEvent event) {
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("LoginPage.fxml"));
+        try {
+            Scene scene = new Scene(fxmlLoader.load() , 600 , 400 );
+            HelloApplication.getStage().setScene(scene);
+            HelloApplication.getStage().setTitle("Login");
+
+        } catch (IOException ex) {
+            throw new RuntimeException(ex);
+        }
 
     }
 
     @FXML
     void playContent(MouseEvent event) {
+
 
     }
 
@@ -224,4 +255,27 @@ public class HomePage {
 
     }
 
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        int i=0;
+        for (Category category : user.getFavoriteCategories()){
+            for (Content content : Database.getDatabase().getContents()){
+                if(content.getCategory().equals(category)){
+                    HBox hBox = (HBox) contentsVBox.getChildren().get(i++);
+                    ImageView imageView = (ImageView) hBox.getChildren().getFirst();
+                    VBox vBox = (VBox) hBox.getChildren().get(1);
+                    Label nameLabel = (Label) vBox.getChildren().get(0);
+                    Label channelLabel = (Label) vBox.getChildren().get(1);
+                    Label viewsLabel = (Label) vBox.getChildren().get(2);
+
+                    imageView.setImage(new Image(getClass().getResource(content.getCover()).toExternalForm()));
+                    nameLabel.setText(content.getName());
+                    channelLabel.setText(content.getPublisher().getChannel().getName());
+                    viewsLabel.setText(content.getViews() + " views");
+
+                }
+
+            }
+        }
+    }
 }
