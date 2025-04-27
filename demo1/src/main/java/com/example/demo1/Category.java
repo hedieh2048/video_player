@@ -117,7 +117,7 @@ public class Category {
             selectedCategoriesCount++;
         }
         else{
-            messageLabel.setText("You can choose more than 4 categories");
+            messageLabel.setText("You can't choose more than 4 categories");
         }
     }
 
