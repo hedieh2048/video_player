@@ -1,5 +1,6 @@
 package controller;
 
+import com.example.demo1.HomePage;
 import model.Comment;
 import model.Database;
 import model.Report;
@@ -34,8 +35,9 @@ public class UserController {
                 this.user = user;
 //                MainPanel.setAccount(this.user);
 //                UserPanel.setUser(this.user);
+                HomePage.setUser(this.user);
                 ChannelController.getChannelController();
-                return "Welcome back " + user.getFullName();
+                return "Welcome back";
             }
         }
         if (username.equals(Admin.getAdmin().getUsername())&& password.equals(Admin.getAdmin().getPassword()))

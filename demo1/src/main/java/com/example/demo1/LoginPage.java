@@ -49,6 +49,17 @@ public class LoginPage {
     @FXML
     void submit(ActionEvent event) {
         messageLabel.setText(UserController.getUserController().login(usernameField.getText() , passwordField.getText()));
+        if(messageLabel.getText().equals("Welcome back")){
+            FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("homePage.fxml"));
+            try {
+                Scene scene = new Scene(fxmlLoader.load() , 600 , 400 );
+                HelloApplication.getStage().setScene(scene);
+                HelloApplication.getStage().setTitle("Home");
+
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+            }
+        }
 
     }
     @FXML

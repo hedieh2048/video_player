@@ -9,8 +9,14 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import model.account.User;
 
 public class HomePage {
+    static private User user;
+
+    public static void setUser(User user) {
+        HomePage.user = user;
+    }
 
     @FXML
     private Label channelLabel;
@@ -194,7 +200,7 @@ public class HomePage {
     }
 
     @FXML
-    void la(ActionEvent event) {
+    void login(ActionEvent event) {
 
     }
 
