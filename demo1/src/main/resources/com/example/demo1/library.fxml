@@ -61,7 +61,7 @@
                <children>
                   <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0">
                      <children>
-                        <ImageView fitHeight="69.0" fitWidth="72.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fx:id="profileImageView" fitHeight="69.0" fitWidth="72.0" pickOnBounds="true" preserveRatio="true">
                            <HBox.margin>
                               <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                            </HBox.margin>
@@ -71,7 +71,7 @@
                               <Insets bottom="10.0" left="10.0" right="20.0" top="10.0" />
                            </HBox.margin>
                            <children>
-                              <Label prefHeight="47.0" prefWidth="325.0">
+                              <Label fx:id="nameLabel" prefHeight="47.0" prefWidth="325.0">
                                  <font>
                                     <Font name="System Bold" size="18.0" />
                                  </font>
@@ -79,7 +79,7 @@
                                     <Insets left="10.0" />
                                  </VBox.margin>
                               </Label>
-                              <Label prefHeight="33.0" prefWidth="321.0">
+                              <Label fx:id="usernameLabel" prefHeight="33.0" prefWidth="321.0">
                                  <VBox.margin>
                                     <Insets left="10.0" />
                                  </VBox.margin>
@@ -100,7 +100,7 @@
                         <Insets top="10.0" />
                      </VBox.margin>
                      <children>
-                        <Label>
+                        <Label fx:id="passwordLabel">
                            <GridPane.margin>
                               <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                            </GridPane.margin>
@@ -108,7 +108,7 @@
                               <Font size="14.0" />
                            </font>
                         </Label>
-                        <Label GridPane.columnIndex="1">
+                        <Label fx:id="emailLabel" GridPane.columnIndex="1">
                            <GridPane.margin>
                               <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                            </GridPane.margin>
@@ -116,15 +116,7 @@
                               <Font size="14.0" />
                            </font>
                         </Label>
-                        <Label GridPane.rowIndex="1">
-                           <GridPane.margin>
-                              <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-                           </GridPane.margin>
-                           <font>
-                              <Font size="14.0" />
-                           </font>
-                        </Label>
-                        <Label GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <Label fx:id="phoneLabel" GridPane.rowIndex="1">
                            <GridPane.margin>
                               <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                            </GridPane.margin>
@@ -139,20 +131,20 @@
                         <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                      </VBox.margin>
                      <content>
-                        <HBox prefHeight="41.0" prefWidth="429.0" />
+                        <HBox fx:id="playlistsHBox" prefHeight="41.0" prefWidth="429.0" />
                      </content>
                   </ScrollPane>
-                  <Button mnemonicParsing="false" style="-fx-background-color: lightblue;" text="Create Playlist">
+                  <Button fx:id="createPlaylistButton" mnemonicParsing="false" onAction="#createPlaylist" style="-fx-background-color: lightblue;" text="Create Playlist">
                      <VBox.margin>
                         <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                      </VBox.margin>
                   </Button>
-                  <Button mnemonicParsing="false" style="-fx-background-color: lightgreen;" text="Get Premium">
+                  <Button fx:id="getPremiumButton" mnemonicParsing="false" onAction="#getPremium" style="-fx-background-color: lightgreen;" text="Get Premium">
                      <VBox.margin>
                         <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                      </VBox.margin>
                   </Button>
-                  <Button mnemonicParsing="false" style="-fx-background-color: pink;" text="Logout" textFill="#ef0404">
+                  <Button fx:id="logoutButton" mnemonicParsing="false" onAction="#logout" style="-fx-background-color: pink;" text="Logout" textFill="#ef0404">
                      <VBox.margin>
                         <Insets top="10.0" />
                      </VBox.margin>
