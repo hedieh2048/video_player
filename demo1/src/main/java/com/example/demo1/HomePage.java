@@ -28,6 +28,7 @@ public class HomePage implements Initializable {
 
     public static void setUser(User user) {
         HomePage.user = user;
+        Library.setUser(user);
     }
 
     @FXML
@@ -217,7 +218,15 @@ public class HomePage implements Initializable {
 
     @FXML
     void goLibrary(MouseEvent event) {
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("library.fxml"));
+        try {
+            Scene scene = new Scene(fxmlLoader.load() , 600 , 400 );
+            HelloApplication.getStage().setScene(scene);
+            HelloApplication.getStage().setTitle("Library");
 
+        } catch (IOException ex) {
+            throw new RuntimeException(ex);
+        }
     }
 
     @FXML
