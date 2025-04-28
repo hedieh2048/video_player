@@ -126,7 +126,7 @@
                         </Label>
                      </children>
                   </GridPane>
-                  <ScrollPane prefHeight="45.0" prefWidth="453.0">
+                  <ScrollPane prefHeight="50.0" prefWidth="433.0">
                      <VBox.margin>
                         <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                      </VBox.margin>
@@ -144,11 +144,16 @@
                         <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                      </VBox.margin>
                   </Button>
-                  <Button fx:id="logoutButton" mnemonicParsing="false" onAction="#logout" style="-fx-background-color: pink;" text="Logout" textFill="#ef0404">
-                     <VBox.margin>
-                        <Insets top="10.0" />
-                     </VBox.margin>
-                  </Button>
+                  <HBox alignment="CENTER_RIGHT" prefHeight="56.0" prefWidth="453.0">
+                     <children>
+                        <Label fx:id="messageLabel" prefHeight="17.0" prefWidth="373.0" textFill="#2608e9" />
+                        <Button fx:id="logoutButton" mnemonicParsing="false" onAction="#logout" style="-fx-background-color: pink;" text="Logout" textFill="#ef0404">
+                           <HBox.margin>
+                              <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                           </HBox.margin>
+                        </Button>
+                     </children>
+                  </HBox>
                </children>
             </VBox>
          </children>

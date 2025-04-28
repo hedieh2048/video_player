@@ -1,20 +1,27 @@
 package com.example.demo1;
 
+import controller.UserController;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.geometry.Orientation;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.Separator;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 import model.account.User;
+import model.content.Playlist;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 public class Library implements Initializable {
@@ -23,6 +30,7 @@ public class Library implements Initializable {
     public static void setUser(User user) {
         Library.user = user;
     }
+    private ArrayList<Playlist> playlists = new ArrayList<Playlist>();
     @FXML
     private Label channelLabel;
 
@@ -67,6 +75,26 @@ public class Library implements Initializable {
 
     @FXML
     void createPlaylist(ActionEvent event) {
+        Stage stage = new Stage();
+        stage.initModality(Modality.APPLICATION_MODAL);
+        stage.setTitle("Create Playlist");
+        stage.setResizable(false);
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("createPlaylist.fxml"));
+        try {
+            Scene scene = new Scene(fxmlLoader.load() , 350 , 200 );
+            stage.setScene(scene);
+            CreatePlaylist.setStage(stage);
+            stage.showAndWait();
+
+        } catch (IOException ex) {
+            throw new RuntimeException(ex);
+        }
+        String playlistName = CreatePlaylist.getPlaylistName();
+        UserController.getUserController().createPlaylist(playlistName);
+        Separator separator = new Separator();
+        separator.setOrientation(Orientation.VERTICAL);
+        playlistsHBox.getChildren().addAll(new Label(playlistName) , separator);
+
 
     }
 
