@@ -1,0 +1,205 @@
+package com.example.demo1;
+
+import javafx.fxml.FXML;
+import javafx.scene.control.Label;
+import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
+
+public class ShowPlaylist {
+
+    @FXML
+    private Label channelLabel;
+
+    @FXML
+    private Label contentChannelLabel;
+
+    @FXML
+    private Label contentChannelLabel1;
+
+    @FXML
+    private Label contentChannelLabel2;
+
+    @FXML
+    private Label contentChannelLabel3;
+
+    @FXML
+    private Label contentChannelLabel4;
+
+    @FXML
+    private Label contentChannelLabel5;
+
+    @FXML
+    private Label contentChannelLabel6;
+
+    @FXML
+    private Label contentChannelLabel7;
+
+    @FXML
+    private Label contentChannelLabel8;
+
+    @FXML
+    private Label contentChannelLabel9;
+
+    @FXML
+    private HBox contentHbox;
+
+    @FXML
+    private HBox contentHbox1;
+
+    @FXML
+    private HBox contentHbox2;
+
+    @FXML
+    private HBox contentHbox3;
+
+    @FXML
+    private HBox contentHbox4;
+
+    @FXML
+    private HBox contentHbox5;
+
+    @FXML
+    private HBox contentHbox6;
+
+    @FXML
+    private HBox contentHbox7;
+
+    @FXML
+    private HBox contentHbox8;
+
+    @FXML
+    private HBox contentHbox9;
+
+    @FXML
+    private Label contentNameLabel;
+
+    @FXML
+    private Label contentNameLabel1;
+
+    @FXML
+    private Label contentNameLabel2;
+
+    @FXML
+    private Label contentNameLabel3;
+
+    @FXML
+    private Label contentNameLabel4;
+
+    @FXML
+    private Label contentNameLabel5;
+
+    @FXML
+    private Label contentNameLabel6;
+
+    @FXML
+    private Label contentNameLabel7;
+
+    @FXML
+    private Label contentNameLabel8;
+
+    @FXML
+    private Label contentNameLabel9;
+
+    @FXML
+    private Label contentViewsLabel;
+
+    @FXML
+    private Label contentViewsLabel1;
+
+    @FXML
+    private Label contentViewsLabel2;
+
+    @FXML
+    private Label contentViewsLabel3;
+
+    @FXML
+    private Label contentViewsLabel4;
+
+    @FXML
+    private Label contentViewsLabel5;
+
+    @FXML
+    private Label contentViewsLabel6;
+
+    @FXML
+    private Label contentViewsLabel7;
+
+    @FXML
+    private Label contentViewsLabel8;
+
+    @FXML
+    private Label contentViewsLabel9;
+
+    @FXML
+    private VBox contentsVBox;
+
+    @FXML
+    private ImageView coverView;
+
+    @FXML
+    private ImageView coverView1;
+
+    @FXML
+    private ImageView coverView2;
+
+    @FXML
+    private ImageView coverView3;
+
+    @FXML
+    private ImageView coverView4;
+
+    @FXML
+    private ImageView coverView5;
+
+    @FXML
+    private ImageView coverView6;
+
+    @FXML
+    private ImageView coverView7;
+
+    @FXML
+    private ImageView coverView8;
+
+    @FXML
+    private ImageView coverView9;
+
+    @FXML
+    private Label homeLabel;
+
+    @FXML
+    private Label libraryLabel;
+
+    @FXML
+    private Label playlistNameLabel;
+
+    @FXML
+    private Label subscriptionsLabel;
+
+    @FXML
+    void goHome(MouseEvent event) {
+
+    }
+
+    @FXML
+    void goLibrary(MouseEvent event) {
+
+    }
+
+    @FXML
+    void playContent(MouseEvent event) {
+
+    }
+
+    @FXML
+    void showChannel(MouseEvent event) {
+
+    }
+
+    @FXML
+    void showSubscriptions(MouseEvent event) {
+
+    }
+
+}
