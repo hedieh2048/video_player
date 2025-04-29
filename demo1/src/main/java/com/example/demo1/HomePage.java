@@ -1,5 +1,6 @@
 package com.example.demo1;
 
+import controller.ChannelController;
 import controller.UserController;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -256,6 +257,10 @@ public class HomePage implements Initializable {
 
     @FXML
     void showChannel(MouseEvent event) {
+        if(user.getChannel()==null){
+
+            //ChannelController.getChannelController().createChannel();
+        }
 
     }
 
