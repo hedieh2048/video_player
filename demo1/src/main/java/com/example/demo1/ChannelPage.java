@@ -1,0 +1,145 @@
+package com.example.demo1;
+
+import controller.ChannelController;
+import controller.UserController;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
+import javafx.geometry.Orientation;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.Separator;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.HBox;
+import model.content.Channel;
+import model.content.Playlist;
+
+import java.io.IOException;
+import java.net.URL;
+import java.util.ResourceBundle;
+
+public class ChannelPage implements Initializable {
+    private Channel channel;
+
+    public void setChannel(Channel channel) {
+        this.channel = channel;
+    }
+
+    @FXML
+    private Label channelLabel;
+
+    @FXML
+    private Label descriptionLabel;
+
+    @FXML
+    private Label homeLabel;
+
+    @FXML
+    private Label libraryLabel;
+
+    @FXML
+    private Label messageLabel;
+
+    @FXML
+    private Label nameLabel;
+
+    @FXML
+    private Label ownerLabel;
+
+    @FXML
+    private HBox playlistsHBox;
+
+    @FXML
+    private ImageView profileImageView;
+
+    @FXML
+    private Label subcribersLabel;
+
+    @FXML
+    private Button subscribeButton;
+
+    @FXML
+    private Label subscriptionsLabel;
+
+    @FXML
+    void goHome(MouseEvent event) {
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("homePage.fxml"));
+        try {
+            Scene scene = new Scene(fxmlLoader.load() , 600 , 400 );
+            HelloApplication.getStage().setScene(scene);
+            HelloApplication.getStage().setTitle("Home");
+
+        } catch (IOException ex) {
+            throw new RuntimeException(ex);
+        }
+
+    }
+
+    @FXML
+    void goLibrary(MouseEvent event) {
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("library.fxml"));
+        try {
+            Scene scene = new Scene(fxmlLoader.load() , 600 , 400 );
+            HelloApplication.getStage().setScene(scene);
+            HelloApplication.getStage().setTitle("Library");
+
+        } catch (IOException ex) {
+            throw new RuntimeException(ex);
+        }
+    }
+
+
+    @FXML
+    void showChannel(MouseEvent event) {
+
+    }
+
+    @FXML
+    void showSubscriptions(MouseEvent event) {
+
+    }
+
+    @FXML
+    void subscribe(ActionEvent event) {
+        UserController.getUserController().subscribe(channel);
+        subscribeButton.setText("Subscribed");
+        subscribeButton.setStyle("-fx-background-color: white ; -fx-text-fill: black;");
+    }
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        profileImageView.setImage(new Image(getClass().getResource(channel.getCover()).toExternalForm()));
+        nameLabel.setText(channel.getName());
+        subcribersLabel.setText(channel.getFollowers().size() + " Subscribers");
+        descriptionLabel.setText(channel.getDescription());
+        ownerLabel.setText("Owner: " + channel.getOwnerName());
+
+        playlistsHBox.setAlignment(Pos.CENTER_LEFT);
+
+        for(Playlist playlist : channel.getPlaylists()) {
+            Separator separator = new Separator();
+            separator.setOrientation(Orientation.VERTICAL);
+            Label label = new Label(playlist.getName());
+            playlistsHBox.getChildren().addAll(label, separator);
+            label.setOnMouseClicked(event -> {
+                ShowPlaylist.setPlaylist(playlist);
+                FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("showPlaylist.fxml"));
+                try {
+                    Scene scene = new Scene(fxmlLoader.load(), 600, 400);
+                    HelloApplication.getStage().setScene(scene);
+                    HelloApplication.getStage().setTitle(playlist.getName());
+
+                } catch (IOException ex) {
+                    throw new RuntimeException(ex);
+
+                }
+            });
+        }
+
+    }
+
+}
