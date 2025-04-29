@@ -6,6 +6,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.geometry.Orientation;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -14,6 +15,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Region;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import model.account.User;
@@ -30,7 +32,6 @@ public class Library implements Initializable {
     public static void setUser(User user) {
         Library.user = user;
     }
-    private ArrayList<Playlist> playlists = new ArrayList<Playlist>();
     @FXML
     private Label channelLabel;
 
@@ -74,6 +75,9 @@ public class Library implements Initializable {
     private Label usernameLabel;
 
     @FXML
+    private Label messageLabel;
+
+    @FXML
     void createPlaylist(ActionEvent event) {
         Stage stage = new Stage();
         stage.initModality(Modality.APPLICATION_MODAL);
@@ -90,10 +94,27 @@ public class Library implements Initializable {
             throw new RuntimeException(ex);
         }
         String playlistName = CreatePlaylist.getPlaylistName();
-        UserController.getUserController().createPlaylist(playlistName);
-        Separator separator = new Separator();
-        separator.setOrientation(Orientation.VERTICAL);
-        playlistsHBox.getChildren().addAll(new Label(playlistName) , separator);
+        String message = UserController.getUserController().createPlaylist(playlistName);
+        messageLabel.setText(message);
+        if(message.equals("Playlist created")) {
+            Separator separator = new Separator();
+            separator.setOrientation(Orientation.VERTICAL);
+            Label label = new Label(playlistName);
+            playlistsHBox.getChildren().addAll(label , separator);
+            label.setOnMouseClicked(e ->{
+                ShowPlaylist.setPlaylist(user.getPlaylists().getLast());
+                FXMLLoader loader = new FXMLLoader(HelloApplication.class.getResource("showPlaylist.fxml"));
+                try {
+                    Scene scene = new Scene(loader.load(), 600, 400);
+                    HelloApplication.getStage().setScene(scene);
+                    HelloApplication.getStage().setTitle(user.getPlaylists().getLast().getName());
+
+                } catch (IOException ex) {
+                    throw new RuntimeException(ex);
+
+                }
+            });
+        }
 
 
     }
@@ -161,5 +182,28 @@ public class Library implements Initializable {
         passwordLabel.setText("Password: " + user.getPassword());
         emailLabel.setText("Email: " + user.getEmail());
         phoneLabel.setText("Phone: " + user.getPhoneNumber());
+
+        playlistsHBox.setAlignment(Pos.CENTER_LEFT);
+
+        for(Playlist playlist : user.getPlaylists()) {
+            Separator separator = new Separator();
+            separator.setOrientation(Orientation.VERTICAL);
+            Label label = new Label(playlist.getName());
+            playlistsHBox.getChildren().addAll(label, separator);
+            label.setOnMouseClicked(event -> {
+                ShowPlaylist.setPlaylist(playlist);
+                FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("showPlaylist.fxml"));
+                try {
+                    Scene scene = new Scene(fxmlLoader.load(), 600, 400);
+                    HelloApplication.getStage().setScene(scene);
+                    HelloApplication.getStage().setTitle(playlist.getName());
+
+                } catch (IOException ex) {
+                    throw new RuntimeException(ex);
+
+                }
+            });
+        }
+
     }
 }
