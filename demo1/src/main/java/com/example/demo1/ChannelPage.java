@@ -24,10 +24,10 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 public class ChannelPage implements Initializable {
-    private Channel channel;
+    private static Channel channel;
 
-    public void setChannel(Channel channel) {
-        this.channel = channel;
+    public static void setChannel(Channel channel) {
+        ChannelPage.channel = channel;
     }
 
     @FXML
@@ -106,9 +106,11 @@ public class ChannelPage implements Initializable {
 
     @FXML
     void subscribe(ActionEvent event) {
-        UserController.getUserController().subscribe(channel);
-        subscribeButton.setText("Subscribed");
-        subscribeButton.setStyle("-fx-background-color: white ; -fx-text-fill: black;");
+        if(subscribeButton.getText().equals("Subscribe")) {
+            UserController.getUserController().subscribe(channel);
+            subscribeButton.setText("Subscribed");
+            subscribeButton.setStyle("-fx-background-color: white ; -fx-text-fill: black;");
+        }
     }
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -139,7 +141,13 @@ public class ChannelPage implements Initializable {
                 }
             });
         }
+        for(Channel userChannel : HomePage.getUser().getSubscriptions())
+            if(userChannel == channel) {
+                subscribeButton.setStyle("-fx-background-color: white ; -fx-text-fill: black;");
+                subscribeButton.setText("Subscribed");
+            }
 
     }
+
 
 }

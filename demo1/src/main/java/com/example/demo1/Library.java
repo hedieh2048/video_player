@@ -27,11 +27,8 @@ import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 public class Library implements Initializable {
-    static private User user;
+    static private User user = HomePage.getUser();
 
-    public static void setUser(User user) {
-        Library.user = user;
-    }
     @FXML
     private Label channelLabel;
 

@@ -20,7 +20,7 @@ public class CreateChannel implements Initializable {
     private static String channelDescription;
     private static String channelCover;
 
-    public static String getPlaylistName() {
+    public static String getChannelName() {
         return channelName;
     }
 
@@ -47,12 +47,6 @@ public class CreateChannel implements Initializable {
 
     @FXML
     private Button submitButton;
-
-    @FXML
-    void fireSubmit(KeyEvent event) {
-        if(event.getCode() == KeyCode.ENTER)
-            submitButton.fire();
-    }
 
     @FXML
     void goNext(KeyEvent event) {

@@ -36,7 +36,7 @@ public class UserController {
 //                MainPanel.setAccount(this.user);
 //                UserPanel.setUser(this.user);
                 HomePage.setUser(this.user);
-                ChannelController.getChannelController();
+                ChannelController.getChannelController().setUser(user);
                 return "Welcome back";
             }
         }
