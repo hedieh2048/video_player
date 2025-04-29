@@ -16,7 +16,6 @@ public class ChannelController {
 
     public void setUser(User user) {
         this.user = user;
-        this.channel=user.getChannel();
     }
 
     public static ChannelController getChannelController() {
@@ -27,6 +26,7 @@ public class ChannelController {
         if(channel!=null)
             return "You already have a channel";
         user.setChannel(new Channel(name , description , cover , user.getFullName()));
+        channel=user.getChannel();
         return "Channel created";
     }
     public String viewChannel(){
@@ -69,7 +69,7 @@ public class ChannelController {
     }
 
     public String createPlaylistChannel(String name) {
-        if (user instanceof NormalUser && channel.getPlaylists().size() == NormalUser.getMaxPlaylists()) {
+        if (user instanceof NormalUser && channel.getPlaylists().size() == NormalUser.getMaxPlaylists()+1) {
             return "You can't create more than " + NormalUser.getMaxPlaylists() + " playlists";
         }
         channel.getPlaylists().add(new Playlist(name));

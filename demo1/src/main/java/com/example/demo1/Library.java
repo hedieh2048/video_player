@@ -1,5 +1,6 @@
 package com.example.demo1;
 
+import controller.ChannelController;
 import controller.UserController;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -163,6 +164,36 @@ public class Library implements Initializable {
 
     @FXML
     void showChannel(MouseEvent event) {
+        if(user.getChannel()==null){
+            Stage stage = new Stage();
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.setTitle("Create Channel");
+            stage.setResizable(false);
+            FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("createChannel.fxml"));
+            try {
+                Scene scene = new Scene(fxmlLoader.load() , 400 , 300 );
+                stage.setScene(scene);
+                CreateChannel.setStage(stage);
+                stage.showAndWait();
+
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+            }
+            String name = CreateChannel.getChannelName();
+            String description = CreateChannel.getChannelDescription();
+            String cover = CreateChannel.getChannelCover();
+            ChannelController.getChannelController().createChannel(name, description, cover);
+        }
+
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("showUserChannel.fxml"));
+        try {
+            Scene scene = new Scene(fxmlLoader.load() , 600 , 400 );
+            HelloApplication.getStage().setScene(scene);
+            HelloApplication.getStage().setTitle(user.getChannel().getName());
+
+        } catch (IOException ex) {
+            throw new RuntimeException(ex);
+        }
 
     }
 

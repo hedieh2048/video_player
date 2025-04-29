@@ -1,5 +1,6 @@
 package com.example.demo1;
 
+import controller.ChannelController;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -10,6 +11,8 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 import model.content.Content;
 import model.content.Playlist;
 
@@ -73,7 +76,36 @@ public class ShowPlaylist implements Initializable {
 
     @FXML
     void showChannel(MouseEvent event) {
+        if(HomePage.getUser().getChannel()==null){
+            Stage stage = new Stage();
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.setTitle("Create Channel");
+            stage.setResizable(false);
+            FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("createChannel.fxml"));
+            try {
+                Scene scene = new Scene(fxmlLoader.load() , 400 , 300 );
+                stage.setScene(scene);
+                CreateChannel.setStage(stage);
+                stage.showAndWait();
 
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+            }
+            String name = CreateChannel.getChannelName();
+            String description = CreateChannel.getChannelDescription();
+            String cover = CreateChannel.getChannelCover();
+            ChannelController.getChannelController().createChannel(name, description, cover);
+        }
+
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("showUserChannel.fxml"));
+        try {
+            Scene scene = new Scene(fxmlLoader.load() , 600 , 400 );
+            HelloApplication.getStage().setScene(scene);
+            HelloApplication.getStage().setTitle(HomePage.getUser().getChannel().getName());
+
+        } catch (IOException ex) {
+            throw new RuntimeException(ex);
+        }
     }
 
     @FXML

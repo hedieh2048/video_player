@@ -137,8 +137,8 @@ public class HomePage implements Initializable {
             String cover = CreateChannel.getChannelCover();
             ChannelController.getChannelController().createChannel(name, description, cover);
         }
-        ChannelPage.setChannel(user.getChannel());
-        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("channelPage.fxml"));
+
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("showUserChannel.fxml"));
         try {
             Scene scene = new Scene(fxmlLoader.load() , 600 , 400 );
             HelloApplication.getStage().setScene(scene);
