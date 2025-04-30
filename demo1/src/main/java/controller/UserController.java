@@ -162,6 +162,7 @@ public class UserController {
         if (user instanceof NormalUser) {
             user = new PremiumUser(user, subscriptionPlan) ;
             Database.getDatabase().getUsers().set(user.getCode(), user);
+            HomePage.setUser(user);
             return "Now you are a premium user";
         }
         else{

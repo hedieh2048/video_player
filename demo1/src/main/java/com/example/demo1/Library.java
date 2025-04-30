@@ -19,16 +19,21 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import model.account.PremiumUser;
 import model.account.User;
 import model.content.Playlist;
 
 import java.io.IOException;
 import java.net.URL;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 public class Library implements Initializable {
     static private User user = HomePage.getUser();
+
+    @FXML
+    private Label endSubscriptionLabel;
 
     @FXML
     private Label channelLabel;
@@ -119,7 +124,25 @@ public class Library implements Initializable {
 
     @FXML
     void getPremium(ActionEvent event) {
+        Stage stage = new Stage();
+        stage.initModality(Modality.APPLICATION_MODAL);
+        stage.setTitle("Premium");
+        stage.setResizable(false);
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("getPremiumPage.fxml"));
+        try {
+            Scene scene = new Scene(fxmlLoader.load() , 350 , 250 );
+            stage.setScene(scene);
+            GetPremiumPage.setStage(stage);
+            stage.showAndWait();
 
+        } catch (IOException ex) {
+            throw new RuntimeException(ex);
+        }
+        messageLabel.setText(GetPremiumPage.getMessage());
+        if(messageLabel.getText().equals("Now you are a premium user"))
+            user=HomePage.getUser();
+        SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy");
+        endSubscriptionLabel.setText("End Subscription: " + format.format(((PremiumUser)user).getEndSubscription()));
     }
 
     @FXML
@@ -210,6 +233,10 @@ public class Library implements Initializable {
         passwordLabel.setText("Password: " + user.getPassword());
         emailLabel.setText("Email: " + user.getEmail());
         phoneLabel.setText("Phone: " + user.getPhoneNumber());
+        if(user instanceof PremiumUser){
+            SimpleDateFormat format = new SimpleDateFormat("dd/MM/yyyy");
+            endSubscriptionLabel.setText("End Subscription: " + format.format(((PremiumUser)user).getEndSubscription()));
+        }
 
         playlistsHBox.setAlignment(Pos.CENTER_LEFT);
 

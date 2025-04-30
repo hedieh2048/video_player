@@ -9,7 +9,7 @@ import java.util.ArrayList;
 
 public abstract class User extends Account{
     private static int count;
-    private int code = ++count;
+    private int code = count++;
     private int credit;
     private ArrayList<Playlist> playlists = new ArrayList<Playlist>();
     private Channel channel;
