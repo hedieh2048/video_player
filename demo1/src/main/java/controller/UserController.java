@@ -85,6 +85,8 @@ public class UserController {
         if (user instanceof NormalUser && user.getPlaylists().size() == NormalUser.getMaxPlaylists()) {
             return "You can't create more than " + (NormalUser.getMaxPlaylists()-2) + " playlists";
         }
+        if(name.isEmpty())
+            return "Please enter a name";
         user.getPlaylists().add(new Playlist(name));
         return "Playlist created";
     }

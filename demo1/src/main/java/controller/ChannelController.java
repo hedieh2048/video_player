@@ -72,6 +72,8 @@ public class ChannelController {
         if (user instanceof NormalUser && channel.getPlaylists().size() == NormalUser.getMaxPlaylists()+1) {
             return "You can't create more than " + NormalUser.getMaxPlaylists() + " playlists";
         }
+        if(name.isEmpty())
+            return "Please enter a name";
         channel.getPlaylists().add(new Playlist(name));
         return "Playlist created";
     }
