@@ -196,8 +196,8 @@ public class ShowUserChannel implements Initializable {
             Label label = new Label(playlist.getName());
             playlistsHBox.getChildren().addAll(label, separator);
             label.setOnMouseClicked(event -> {
-                ShowPlaylist.setPlaylist(playlist);
-                FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("showPlaylist.fxml"));
+                ShowPlaylistChannel.setPlaylist(playlist);
+                FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("showPlaylistChannel.fxml"));
                 try {
                     Scene scene = new Scene(fxmlLoader.load(), 600, 400);
                     HelloApplication.getStage().setScene(scene);
