@@ -247,6 +247,8 @@ public class Library implements Initializable {
             playlistsHBox.getChildren().addAll(label, separator);
             label.setOnMouseClicked(event -> {
                 ShowPlaylist.setPlaylist(playlist);
+                ShowPlaylist.setPreviousScene(HelloApplication.getStage().getScene());
+                ShowPlaylist.setPreviousTitle(HelloApplication.getStage().getTitle());
                 FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("showPlaylist.fxml"));
                 try {
                     Scene scene = new Scene(fxmlLoader.load(), 600, 400);

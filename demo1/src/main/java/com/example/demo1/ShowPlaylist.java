@@ -1,6 +1,8 @@
 package com.example.demo1;
 
 import controller.ChannelController;
+import controller.UserController;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -15,6 +17,7 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import model.content.Content;
 import model.content.Playlist;
+import model.content.Video;
 
 import java.io.IOException;
 import java.net.URL;
@@ -26,6 +29,16 @@ public class ShowPlaylist implements Initializable {
 
     public static void setPlaylist(Playlist playlist) {
         ShowPlaylist.playlist = playlist;
+    }
+
+    private static Scene previousScene;
+    private static String previousTitle;
+    public static void setPreviousScene(Scene previousScene) {
+        ShowPlaylist.previousScene = previousScene;
+    }
+
+    public static void setPreviousTitle(String previousTitle) {
+        ShowPlaylist.previousTitle = previousTitle;
     }
 
     @FXML
@@ -112,7 +125,11 @@ public class ShowPlaylist implements Initializable {
     void showSubscriptions(MouseEvent event) {
 
     }
-
+    @FXML
+    void back(ActionEvent event) {
+        HelloApplication.getStage().setScene(previousScene);
+        HelloApplication.getStage().setTitle(previousTitle);
+    }
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -131,6 +148,23 @@ public class ShowPlaylist implements Initializable {
             nameLabel.setText(content.getName());
             channelLabel.setText(content.getPublisher().getChannel().getName());
             viewsLabel.setText(content.getViews() + " views");
+
+            hBox.setOnMouseClicked(event -> {
+                UserController.getUserController().play(content);
+                if(content instanceof Video){
+                    PlayVideo.setVideo((Video) content);
+                    PlayVideo.setPreviousScene(HelloApplication.getStage().getScene());
+                    FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("playVideo.fxml"));
+                    try {
+                        Scene scene = new Scene(fxmlLoader.load() , 600 , 400 );
+                        HelloApplication.getStage().setScene(scene);
+                        HelloApplication.getStage().setTitle("Video");
+
+                    } catch (IOException ex) {
+                        throw new RuntimeException(ex);
+                    }
+                }
+            });
 
         }
     }

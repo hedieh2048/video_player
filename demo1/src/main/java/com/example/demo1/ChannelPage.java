@@ -32,6 +32,17 @@ public class ChannelPage implements Initializable {
         ChannelPage.channel = channel;
     }
 
+    private static Scene previousScene;
+    private static String previousTitle;
+
+    public static void setPreviousScene(Scene previousScene) {
+        ChannelPage.previousScene = previousScene;
+    }
+
+    public static void setPreviousTitle(String previousTitle) {
+        ChannelPage.previousTitle = previousTitle;
+    }
+
     @FXML
     private Label channelLabel;
 
@@ -144,6 +155,13 @@ public class ChannelPage implements Initializable {
             subscribeButton.setStyle("-fx-background-color: white ; -fx-text-fill: black;");
         }
     }
+
+    @FXML
+    void back(ActionEvent event) {
+        HelloApplication.getStage().setScene(previousScene);
+        HelloApplication.getStage().setTitle(previousTitle);
+    }
+
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         profileImageView.setImage(new Image(getClass().getResource(channel.getCover()).toExternalForm()));
@@ -161,6 +179,8 @@ public class ChannelPage implements Initializable {
             playlistsHBox.getChildren().addAll(label, separator);
             label.setOnMouseClicked(event -> {
                 ShowPlaylist.setPlaylist(playlist);
+                ShowPlaylist.setPreviousScene(HelloApplication.getStage().getScene());
+                ShowPlaylist.setPreviousTitle(HelloApplication.getStage().getTitle());
                 FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("showPlaylist.fxml"));
                 try {
                     Scene scene = new Scene(fxmlLoader.load(), 600, 400);
