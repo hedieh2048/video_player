@@ -152,7 +152,15 @@ public class HomePage implements Initializable {
 
     @FXML
     void showSubscriptions(MouseEvent event) {
+        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("subscriptions.fxml"));
+        try {
+            Scene scene = new Scene(fxmlLoader.load() , 600 , 400 );
+            HelloApplication.getStage().setScene(scene);
+            HelloApplication.getStage().setTitle("Subscriptions");
 
+        } catch (IOException ex) {
+            throw new RuntimeException(ex);
+        }
     }
 
     @Override
