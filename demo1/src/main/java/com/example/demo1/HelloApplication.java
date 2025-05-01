@@ -23,8 +23,6 @@ public class HelloApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         Admin.getAdmin("Admin" , "123" , "Admin Admin" , "admin@gmail.com" , "09123456789" , "/com/example/demo1/profile-pics/profile3.jpg");
-        NormalUser user = new NormalUser("l" , "l" , "l" , "lklk@gmail.com" , "09123456789" , "/com/example/demo1/profile-pics/profile1.jpg");
-        new NormalVideo("name" , false , "description" , 5 , Category.MUSIC , "src/main/resources/com/example/demo1/videos/vid1.mp4" , "/com/example/demo1/video-covers/cover1.png" , "sub" , VideoQuality.LOW , VideoFormat.MP4 , user);
         HelloApplication.stage=stage;
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("LoginPage.fxml"));
         try {
