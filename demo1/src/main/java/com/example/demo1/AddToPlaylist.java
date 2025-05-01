@@ -30,15 +30,14 @@ public class AddToPlaylist implements Initializable {
             if(playlist == HomePage.getUser().getPlaylists().getFirst())
                 continue;
             Label label = new Label(playlist.getName());
-            label.setStyle("-fx-background-color: white ; -fx-font-size: 15px;");
+            label.setStyle("-fx-background-color: white ; -fx-font-size: 15px; -fx-padding: 10 10 10 10;");
             playlistsVBox.getChildren().add(label);
-            VBox.setMargin(label, new Insets(10, 10, 10, 10));
 
             label.setOnMouseClicked(event -> {
-                if(label.getStyle().equals("-fx-background-color: white ; -fx-font-size: 15px;")){
+                if(label.getStyle().equals("-fx-background-color: white ; -fx-font-size: 15px; -fx-padding: 10 10 10 10;")){
                     messageLabel.setText(UserController.getUserController().addToPlaylist(playlist , content));
                     if(messageLabel.getText().equals("Content added in the playlist"))
-                        label.setStyle("-fx-background-color: lightblue ; -fx-font-size: 15px;");
+                        label.setStyle("-fx-background-color: lightblue ; -fx-font-size: 15px; -fx-padding: 10 10 10 10;");
                 }
             });
 
