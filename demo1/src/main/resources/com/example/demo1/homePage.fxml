@@ -12,7 +12,6 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
 <AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.demo1.HomePage">
    <children>
       <HBox layoutX="-2.0" prefHeight="400.0" prefWidth="600.0">
@@ -69,14 +68,14 @@
                            <children>
                               <HBox fx:id="contentHbox" onMouseClicked="#playContent" prefHeight="100.0" prefWidth="200.0">
                                  <children>
-                                    <ImageView fx:id="coverView" fitHeight="101.0" fitWidth="165.0" pickOnBounds="true" preserveRatio="true">
+                                    <ImageView fitHeight="90.0" fitWidth="160.0" pickOnBounds="true" preserveRatio="true">
                                        <HBox.margin>
                                           <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                        </HBox.margin>
                                     </ImageView>
                                     <VBox prefHeight="101.0" prefWidth="263.0">
                                        <children>
-                                          <Label fx:id="contentNameLabel" prefHeight="33.0" prefWidth="243.0">
+                                          <Label prefHeight="33.0" prefWidth="243.0">
                                              <font>
                                                 <Font name="System Bold" size="18.0" />
                                              </font>
@@ -84,7 +83,7 @@
                                                 <Insets left="10.0" right="10.0" top="10.0" />
                                              </VBox.margin>
                                           </Label>
-                                          <Label fx:id="contentChannelLabel" prefHeight="20.0" prefWidth="216.0" textFill="#000000c0">
+                                          <Label prefHeight="20.0" prefWidth="216.0" textFill="#000000c0">
                                              <VBox.margin>
                                                 <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
                                              </VBox.margin>
@@ -92,7 +91,7 @@
                                                 <Font size="14.0" />
                                              </font>
                                           </Label>
-                                          <Label fx:id="contentViewsLabel" prefHeight="17.0" prefWidth="220.0" textFill="#00000096">
+                                          <Label prefHeight="17.0" prefWidth="220.0" textFill="#00000096">
                                              <VBox.margin>
                                                 <Insets left="10.0" right="10.0" top="10.0" />
                                              </VBox.margin>
@@ -106,14 +105,14 @@
                               </HBox>
                               <HBox fx:id="contentHbox1" onMouseClicked="#playContent" prefHeight="100.0" prefWidth="200.0">
                                  <children>
-                                    <ImageView fx:id="coverView1" fitHeight="101.0" fitWidth="165.0" pickOnBounds="true" preserveRatio="true">
+                                    <ImageView fitHeight="90.0" fitWidth="160.0" pickOnBounds="true" preserveRatio="true">
                                        <HBox.margin>
                                           <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                        </HBox.margin>
                                     </ImageView>
                                     <VBox prefHeight="101.0" prefWidth="263.0">
                                        <children>
-                                          <Label fx:id="contentNameLabel1" prefHeight="33.0" prefWidth="243.0">
+                                          <Label prefHeight="33.0" prefWidth="243.0">
                                              <font>
                                                 <Font name="System Bold" size="18.0" />
                                              </font>
@@ -121,7 +120,7 @@
                                                 <Insets left="10.0" right="10.0" top="10.0" />
                                              </VBox.margin>
                                           </Label>
-                                          <Label fx:id="contentChannelLabel1" prefHeight="20.0" prefWidth="216.0" textFill="#000000c0">
+                                          <Label prefHeight="20.0" prefWidth="216.0" textFill="#000000c0">
                                              <VBox.margin>
                                                 <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
                                              </VBox.margin>
@@ -129,7 +128,7 @@
                                                 <Font size="14.0" />
                                              </font>
                                           </Label>
-                                          <Label fx:id="contentViewsLabel1" prefHeight="17.0" prefWidth="220.0" textFill="#00000096">
+                                          <Label prefHeight="17.0" prefWidth="220.0" textFill="#00000096">
                                              <VBox.margin>
                                                 <Insets left="10.0" right="10.0" top="10.0" />
                                              </VBox.margin>
@@ -143,14 +142,14 @@
                               </HBox>
                               <HBox fx:id="contentHbox2" onMouseClicked="#playContent" prefHeight="100.0" prefWidth="200.0">
                                  <children>
-                                    <ImageView fx:id="coverView2" fitHeight="101.0" fitWidth="165.0" pickOnBounds="true" preserveRatio="true">
+                                    <ImageView fitHeight="90.0" fitWidth="160.0" pickOnBounds="true" preserveRatio="true">
                                        <HBox.margin>
                                           <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                        </HBox.margin>
                                     </ImageView>
                                     <VBox prefHeight="101.0" prefWidth="263.0">
                                        <children>
-                                          <Label fx:id="contentNameLabel2" prefHeight="33.0" prefWidth="243.0">
+                                          <Label prefHeight="33.0" prefWidth="243.0">
                                              <font>
                                                 <Font name="System Bold" size="18.0" />
                                              </font>
@@ -158,7 +157,7 @@
                                                 <Insets left="10.0" right="10.0" top="10.0" />
                                              </VBox.margin>
                                           </Label>
-                                          <Label fx:id="contentChannelLabel2" prefHeight="20.0" prefWidth="216.0" textFill="#000000c0">
+                                          <Label prefHeight="20.0" prefWidth="216.0" textFill="#000000c0">
                                              <VBox.margin>
                                                 <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
                                              </VBox.margin>
@@ -166,7 +165,7 @@
                                                 <Font size="14.0" />
                                              </font>
                                           </Label>
-                                          <Label fx:id="contentViewsLabel2" prefHeight="17.0" prefWidth="220.0" textFill="#00000096">
+                                          <Label prefHeight="17.0" prefWidth="220.0" textFill="#00000096">
                                              <VBox.margin>
                                                 <Insets left="10.0" right="10.0" top="10.0" />
                                              </VBox.margin>
@@ -180,14 +179,14 @@
                               </HBox>
                               <HBox fx:id="contentHbox3" onMouseClicked="#playContent" prefHeight="100.0" prefWidth="200.0">
                                  <children>
-                                    <ImageView fx:id="coverView3" fitHeight="101.0" fitWidth="165.0" pickOnBounds="true" preserveRatio="true">
+                                    <ImageView fitHeight="90.0" fitWidth="160.0" pickOnBounds="true" preserveRatio="true">
                                        <HBox.margin>
                                           <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                        </HBox.margin>
                                     </ImageView>
                                     <VBox prefHeight="101.0" prefWidth="263.0">
                                        <children>
-                                          <Label fx:id="contentNameLabel3" prefHeight="33.0" prefWidth="243.0">
+                                          <Label prefHeight="33.0" prefWidth="243.0">
                                              <font>
                                                 <Font name="System Bold" size="18.0" />
                                              </font>
@@ -195,7 +194,7 @@
                                                 <Insets left="10.0" right="10.0" top="10.0" />
                                              </VBox.margin>
                                           </Label>
-                                          <Label fx:id="contentChannelLabel3" prefHeight="20.0" prefWidth="216.0" textFill="#000000c0">
+                                          <Label prefHeight="20.0" prefWidth="216.0" textFill="#000000c0">
                                              <VBox.margin>
                                                 <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
                                              </VBox.margin>
@@ -203,7 +202,7 @@
                                                 <Font size="14.0" />
                                              </font>
                                           </Label>
-                                          <Label fx:id="contentViewsLabel3" prefHeight="17.0" prefWidth="220.0" textFill="#00000096">
+                                          <Label prefHeight="17.0" prefWidth="220.0" textFill="#00000096">
                                              <VBox.margin>
                                                 <Insets left="10.0" right="10.0" top="10.0" />
                                              </VBox.margin>
@@ -217,14 +216,14 @@
                               </HBox>
                               <HBox fx:id="contentHbox4" onMouseClicked="#playContent" prefHeight="100.0" prefWidth="200.0">
                                  <children>
-                                    <ImageView fx:id="coverView4" fitHeight="101.0" fitWidth="165.0" pickOnBounds="true" preserveRatio="true">
+                                    <ImageView fitHeight="90.0" fitWidth="160.0" pickOnBounds="true" preserveRatio="true">
                                        <HBox.margin>
                                           <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                        </HBox.margin>
                                     </ImageView>
                                     <VBox prefHeight="101.0" prefWidth="263.0">
                                        <children>
-                                          <Label fx:id="contentNameLabel4" prefHeight="33.0" prefWidth="243.0">
+                                          <Label prefHeight="33.0" prefWidth="243.0">
                                              <font>
                                                 <Font name="System Bold" size="18.0" />
                                              </font>
@@ -232,7 +231,7 @@
                                                 <Insets left="10.0" right="10.0" top="10.0" />
                                              </VBox.margin>
                                           </Label>
-                                          <Label fx:id="contentChannelLabel4" prefHeight="20.0" prefWidth="216.0" textFill="#000000c0">
+                                          <Label prefHeight="20.0" prefWidth="216.0" textFill="#000000c0">
                                              <VBox.margin>
                                                 <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
                                              </VBox.margin>
@@ -240,7 +239,7 @@
                                                 <Font size="14.0" />
                                              </font>
                                           </Label>
-                                          <Label fx:id="contentViewsLabel4" prefHeight="17.0" prefWidth="220.0" textFill="#00000096">
+                                          <Label prefHeight="17.0" prefWidth="220.0" textFill="#00000096">
                                              <VBox.margin>
                                                 <Insets left="10.0" right="10.0" top="10.0" />
                                              </VBox.margin>
@@ -254,14 +253,14 @@
                               </HBox>
                               <HBox fx:id="contentHbox5" onMouseClicked="#playContent" prefHeight="100.0" prefWidth="200.0">
                                  <children>
-                                    <ImageView fx:id="coverView5" fitHeight="101.0" fitWidth="165.0" pickOnBounds="true" preserveRatio="true">
+                                    <ImageView fitHeight="90.0" fitWidth="160.0" pickOnBounds="true" preserveRatio="true">
                                        <HBox.margin>
                                           <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                        </HBox.margin>
                                     </ImageView>
                                     <VBox prefHeight="101.0" prefWidth="263.0">
                                        <children>
-                                          <Label fx:id="contentNameLabel5" prefHeight="33.0" prefWidth="243.0">
+                                          <Label prefHeight="33.0" prefWidth="243.0">
                                              <font>
                                                 <Font name="System Bold" size="18.0" />
                                              </font>
@@ -269,7 +268,7 @@
                                                 <Insets left="10.0" right="10.0" top="10.0" />
                                              </VBox.margin>
                                           </Label>
-                                          <Label fx:id="contentChannelLabel5" prefHeight="20.0" prefWidth="216.0" textFill="#000000c0">
+                                          <Label prefHeight="20.0" prefWidth="216.0" textFill="#000000c0">
                                              <VBox.margin>
                                                 <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
                                              </VBox.margin>
@@ -277,7 +276,7 @@
                                                 <Font size="14.0" />
                                              </font>
                                           </Label>
-                                          <Label fx:id="contentViewsLabel5" prefHeight="17.0" prefWidth="220.0" textFill="#00000096">
+                                          <Label prefHeight="17.0" prefWidth="220.0" textFill="#00000096">
                                              <VBox.margin>
                                                 <Insets left="10.0" right="10.0" top="10.0" />
                                              </VBox.margin>
@@ -291,14 +290,14 @@
                               </HBox>
                               <HBox fx:id="contentHbox6" onMouseClicked="#playContent" prefHeight="100.0" prefWidth="200.0">
                                  <children>
-                                    <ImageView fx:id="coverView6" fitHeight="101.0" fitWidth="165.0" pickOnBounds="true" preserveRatio="true">
+                                    <ImageView fitHeight="90.0" fitWidth="160.0" pickOnBounds="true" preserveRatio="true">
                                        <HBox.margin>
                                           <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                        </HBox.margin>
                                     </ImageView>
                                     <VBox prefHeight="101.0" prefWidth="263.0">
                                        <children>
-                                          <Label fx:id="contentNameLabel6" prefHeight="33.0" prefWidth="243.0">
+                                          <Label prefHeight="33.0" prefWidth="243.0">
                                              <font>
                                                 <Font name="System Bold" size="18.0" />
                                              </font>
@@ -306,7 +305,7 @@
                                                 <Insets left="10.0" right="10.0" top="10.0" />
                                              </VBox.margin>
                                           </Label>
-                                          <Label fx:id="contentChannelLabel6" prefHeight="20.0" prefWidth="216.0" textFill="#000000c0">
+                                          <Label prefHeight="20.0" prefWidth="216.0" textFill="#000000c0">
                                              <VBox.margin>
                                                 <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
                                              </VBox.margin>
@@ -314,7 +313,7 @@
                                                 <Font size="14.0" />
                                              </font>
                                           </Label>
-                                          <Label fx:id="contentViewsLabel6" prefHeight="17.0" prefWidth="220.0" textFill="#00000096">
+                                          <Label prefHeight="17.0" prefWidth="220.0" textFill="#00000096">
                                              <VBox.margin>
                                                 <Insets left="10.0" right="10.0" top="10.0" />
                                              </VBox.margin>
@@ -328,14 +327,14 @@
                               </HBox>
                               <HBox fx:id="contentHbox7" onMouseClicked="#playContent" prefHeight="100.0" prefWidth="200.0">
                                  <children>
-                                    <ImageView fx:id="coverView7" fitHeight="101.0" fitWidth="165.0" pickOnBounds="true" preserveRatio="true">
+                                    <ImageView fitHeight="90.0" fitWidth="160.0" pickOnBounds="true" preserveRatio="true">
                                        <HBox.margin>
                                           <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                        </HBox.margin>
                                     </ImageView>
                                     <VBox prefHeight="101.0" prefWidth="263.0">
                                        <children>
-                                          <Label fx:id="contentNameLabel7" prefHeight="33.0" prefWidth="243.0">
+                                          <Label prefHeight="33.0" prefWidth="243.0">
                                              <font>
                                                 <Font name="System Bold" size="18.0" />
                                              </font>
@@ -343,7 +342,7 @@
                                                 <Insets left="10.0" right="10.0" top="10.0" />
                                              </VBox.margin>
                                           </Label>
-                                          <Label fx:id="contentChannelLabel7" prefHeight="20.0" prefWidth="216.0" textFill="#000000c0">
+                                          <Label prefHeight="20.0" prefWidth="216.0" textFill="#000000c0">
                                              <VBox.margin>
                                                 <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
                                              </VBox.margin>
@@ -351,7 +350,7 @@
                                                 <Font size="14.0" />
                                              </font>
                                           </Label>
-                                          <Label fx:id="contentViewsLabel7" prefHeight="17.0" prefWidth="220.0" textFill="#00000096">
+                                          <Label prefHeight="17.0" prefWidth="220.0" textFill="#00000096">
                                              <VBox.margin>
                                                 <Insets left="10.0" right="10.0" top="10.0" />
                                              </VBox.margin>
@@ -365,14 +364,14 @@
                               </HBox>
                               <HBox fx:id="contentHbox8" onMouseClicked="#playContent" prefHeight="100.0" prefWidth="200.0">
                                  <children>
-                                    <ImageView fx:id="coverView8" fitHeight="101.0" fitWidth="165.0" pickOnBounds="true" preserveRatio="true">
+                                    <ImageView fitHeight="90.0" fitWidth="160.0" pickOnBounds="true" preserveRatio="true">
                                        <HBox.margin>
                                           <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                        </HBox.margin>
                                     </ImageView>
                                     <VBox prefHeight="101.0" prefWidth="263.0">
                                        <children>
-                                          <Label fx:id="contentNameLabel8" prefHeight="33.0" prefWidth="243.0">
+                                          <Label prefHeight="33.0" prefWidth="243.0">
                                              <font>
                                                 <Font name="System Bold" size="18.0" />
                                              </font>
@@ -380,7 +379,7 @@
                                                 <Insets left="10.0" right="10.0" top="10.0" />
                                              </VBox.margin>
                                           </Label>
-                                          <Label fx:id="contentChannelLabel8" prefHeight="20.0" prefWidth="216.0" textFill="#000000c0">
+                                          <Label prefHeight="20.0" prefWidth="216.0" textFill="#000000c0">
                                              <VBox.margin>
                                                 <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
                                              </VBox.margin>
@@ -388,7 +387,7 @@
                                                 <Font size="14.0" />
                                              </font>
                                           </Label>
-                                          <Label fx:id="contentViewsLabel8" prefHeight="17.0" prefWidth="220.0" textFill="#00000096">
+                                          <Label prefHeight="17.0" prefWidth="220.0" textFill="#00000096">
                                              <VBox.margin>
                                                 <Insets left="10.0" right="10.0" top="10.0" />
                                              </VBox.margin>
@@ -402,14 +401,14 @@
                               </HBox>
                               <HBox fx:id="contentHbox9" onMouseClicked="#playContent" prefHeight="100.0" prefWidth="200.0">
                                  <children>
-                                    <ImageView fx:id="coverView9" fitHeight="101.0" fitWidth="165.0" pickOnBounds="true" preserveRatio="true">
+                                    <ImageView fitHeight="90.0" fitWidth="160.0" pickOnBounds="true" preserveRatio="true">
                                        <HBox.margin>
                                           <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                        </HBox.margin>
                                     </ImageView>
                                     <VBox prefHeight="101.0" prefWidth="263.0">
                                        <children>
-                                          <Label fx:id="contentNameLabel9" prefHeight="33.0" prefWidth="243.0">
+                                          <Label prefHeight="33.0" prefWidth="243.0">
                                              <font>
                                                 <Font name="System Bold" size="18.0" />
                                              </font>
@@ -417,7 +416,7 @@
                                                 <Insets left="10.0" right="10.0" top="10.0" />
                                              </VBox.margin>
                                           </Label>
-                                          <Label fx:id="contentChannelLabel9" prefHeight="20.0" prefWidth="216.0" textFill="#000000c0">
+                                          <Label prefHeight="20.0" prefWidth="216.0" textFill="#000000c0">
                                              <VBox.margin>
                                                 <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
                                              </VBox.margin>
@@ -425,7 +424,7 @@
                                                 <Font size="14.0" />
                                              </font>
                                           </Label>
-                                          <Label fx:id="contentViewsLabel9" prefHeight="17.0" prefWidth="220.0" textFill="#00000096">
+                                          <Label prefHeight="17.0" prefWidth="220.0" textFill="#00000096">
                                              <VBox.margin>
                                                 <Insets left="10.0" right="10.0" top="10.0" />
                                              </VBox.margin>
