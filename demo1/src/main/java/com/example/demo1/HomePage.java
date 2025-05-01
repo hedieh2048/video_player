@@ -23,6 +23,7 @@ import model.Database;
 import model.account.User;
 import model.content.Category;
 import model.content.Content;
+import model.content.Video;
 
 import java.io.IOException;
 import java.net.URL;
@@ -171,6 +172,23 @@ public class HomePage implements Initializable {
                     nameLabel.setText(content.getName());
                     channelLabel.setText(content.getPublisher().getChannel().getName());
                     viewsLabel.setText(content.getViews() + " views");
+
+                    hBox.setOnMouseClicked(event -> {
+                        UserController.getUserController().play(content);
+                        if(content instanceof Video){
+                            PlayVideo.setVideo((Video) content);
+                            PlayVideo.setPreviousScene(HelloApplication.getStage().getScene());
+                            FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("playVideo.fxml"));
+                            try {
+                                Scene scene = new Scene(fxmlLoader.load() , 600 , 400 );
+                                HelloApplication.getStage().setScene(scene);
+                                HelloApplication.getStage().setTitle("Video");
+
+                            } catch (IOException ex) {
+                                throw new RuntimeException(ex);
+                            }
+                        }
+                    });
 
                 }
 

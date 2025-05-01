@@ -69,7 +69,7 @@
                               <Insets bottom="5.0" left="5.0" right="5.0" />
                            </HBox.margin>
                         </Button>
-                        <Button fx:id="playButon" mnemonicParsing="false" onAction="#play" style="-fx-background-color: black;" text="Play" textFill="WHITE">
+                        <Button fx:id="playButton" mnemonicParsing="false" onAction="#play" style="-fx-background-color: black;" text="Play" textFill="WHITE">
                            <HBox.margin>
                               <Insets bottom="5.0" left="5.0" right="5.0" />
                            </HBox.margin>
@@ -90,7 +90,7 @@
                         <Insets left="5.0" />
                      </VBox.margin>
                   </Label>
-                  <Label fx:id="channelLabel" onMouseClicked="#showChannel" prefHeight="20.0" prefWidth="461.0">
+                  <Label fx:id="channelLabel" onMouseClicked="#viewChannel" prefHeight="20.0" prefWidth="461.0">
                      <font>
                         <Font size="14.0" />
                      </font>
