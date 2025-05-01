@@ -132,6 +132,7 @@ public class UserController {
         if (content == null)
             return "Content ID is invalid";
         content.setLikes(content.getLikes() + 1);
+        addToPlaylist(user.getPlaylists().getFirst() , content);
         return "Liked";
     }
 
