@@ -32,6 +32,7 @@ public abstract class Content {
         this.category=category;
         this.link=link;
         this.cover=cover;
+        this.publisher = publisher;
         Database.getDatabase().getContents().add(this);
     }
     public int getCode() {
