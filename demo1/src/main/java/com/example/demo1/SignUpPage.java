@@ -67,14 +67,16 @@ public class SignUpPage implements Initializable {
     @FXML
     void submit(ActionEvent event) {
         messageLable.setText(UserController.getUserController().signup(usernameField.getText() , passwordField.getText() , nameField.getText() , emailField.getText() , phoneNumberField.getText() , profileChoiceBox.getValue()));
-        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("category.fxml"));
-        try {
-            Scene scene = new Scene(fxmlLoader.load() , 600 , 400 );
-            HelloApplication.getStage().setScene(scene);
-            HelloApplication.getStage().setTitle("Category");
+        if(messageLable.getText().equals("Welcome " + nameField.getText())) {
+            FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("category.fxml"));
+            try {
+                Scene scene = new Scene(fxmlLoader.load(), 600, 400);
+                HelloApplication.getStage().setScene(scene);
+                HelloApplication.getStage().setTitle("Category");
 
-        } catch (IOException ex) {
-            throw new RuntimeException(ex);
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+            }
         }
     }
     @Override
